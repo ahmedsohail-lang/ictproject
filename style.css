@@ -5,13 +5,14 @@ body {
 h1 {
     text-align: center;
     color: rgb(5, 2, 183);
+    
 }
 .car {
-    background-color: white;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    padding: 15px;
+    background-color: rgb(255, 254, 254);
+    border: 1px solid #131313;
+    border-radius: 10px;
     text-align: center;
+    
 }
 .car img {
     width: 100%;
@@ -21,27 +22,32 @@ h1 {
 }
 #car-list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+.status {
+    color: green;
+    font-weight: bold;
 }
 button {
     background-color: #1a3c6e;
     color: white;
-    border: none;
-    padding: 10px 20px;
+    padding: 8px 14px;
     border-radius: 6px;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #2a5ca8;
+    background-color: #2566c8;
 }
 #rent-form {
     background-color: white;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    padding: 20px;
-    max-width: 400px;
+    border: 1px solid #000000;
+    border-radius: 20px;
+    padding: 15px;
+    max-width: 350px;
 }
 
 label {
