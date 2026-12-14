@@ -29,7 +29,7 @@
         <div class="car" id="car3">
             <h2>Suzuki Alto</h2>
             <p>Rs. 2500 per day</p>
-            <img src="car3.jpg" alt="Suzuki Alto">  
+            <img src="car3.jpg" alt="Suzuki Alto">
             <p class="status">Available</p>
             <button>Rent</button>
         </div>
@@ -136,49 +136,43 @@
     <form id="rent-form">
 
         <label for="customer">Your name:</label>
-        <input type="text" id="customer" required>
+        <input type="text" id="customer">
 
         <br><br>
         <label for="phone">Phone number:</label>
-        <input type="tel" id="phone" required>
+        <input type="tel" id="phone">
 
         <br><br>
         <label for="car-choice">Choose a car:</label>
         <select id="car-choice">
-            <option>Toyota Corolla</option>
-            <option>Toyota Yaris</option>
-            <option>Suzuki Alto</option>
-            <option>Toyota Revo</option>
-            <option>Honda Civic</option>
-            <option>Honda City</option>
-            <option>Suzuki Cultus</option>
-            <option>Kia Sportage</option>
-            <option>Toyota Fortuner</option>
-            <option>Suzuki Wagon R</option>
-            <option>Toyota Prado</option>
-            <option>Honda BR-V</option>
-            <option>Suzuki Swift</option>
-            <option>Hyundai Tucson</option>
-            <option>Toyota Revo GR</option>
+            <option value="7000">Toyota Corolla</option>
+            <option value="5000">Toyota Yaris</option>
+            <option value="2500">Suzuki Alto</option>
+            <option value="15000">Toyota Revo</option>
+            <option value="7000">Honda Civic</option>
+            <option value="8000">Honda City</option>
+            <option value="3500">Suzuki Cultus</option>
+            <option value="12000">Kia Sportage</option>
+            <option value="20000">Toyota Fortuner</option>
+            <option value="3000">Suzuki Wagon R</option>
+            <option value="25000">Toyota Prado</option>
+            <option value="9000">Honda BR-V</option>
+            <option value="4500">Suzuki Swift</option>
+            <option value="13000">Hyundai Tucson</option>
+            <option value="18000">Toyota Revo GR</option>
         </select>
 
         <br><br>
         <label for="days">Number of days:</label>
-        <input type="number" id="days" min="1" required>
+        <input type="number" id="days" min="1">
 
         <br><br>
-        <button type="submit">Rent Now</button>
+        <button type="button" onclick="rentCar()">Rent Now</button>
 
     </form>
 
-
-    <br><br>
-    <h2>Rental summary</h2>
-    <div id="result"></div>
-    <br><br>
-
     <h2>Rented Cars</h2>
-    <table border="1" id="rental table">
+    <table id="rental-table">
         <thead>
             <tr>
                 <th>Customer Name</th>
@@ -189,12 +183,71 @@
                 <th>Action</th>
             </tr>
         </thead>
-        <tbody>
-        
+        <tbody id="rental-body">
         </tbody>
+    </table>
 
+    <script>
+        let cars = document.getElementsByClassName("car");
+        let table = document.getElementById("rental-body");
 
+        for (let i = 0; i < cars.length; i++) {
+            cars[i].getElementsByTagName("button")[0].onclick = function () {
+                document.getElementById("car-choice").selectedIndex = i;
+            };
+        }
 
+        function rentCar() {
+            let name = document.getElementById("customer").value;
+            let phone = document.getElementById("phone").value;
+            let days = document.getElementById("days").value;
+            let dropdown = document.getElementById("car-choice");
+
+            let index = dropdown.selectedIndex;
+            let carName = dropdown.options[index].text;
+            let price = dropdown.value;
+            let status = cars[index].getElementsByTagName("p")[1];
+
+            if (name == "" || phone == "" || days < 1) {
+                alert("Please fill all the boxes");
+                return;
+            }
+
+            if (status.innerHTML == "Rented") {
+                alert(carName + " is already rented");
+                return;
+            }
+
+            let total = price * days;
+
+            status.innerHTML = "Rented";
+            cars[index].getElementsByTagName("button")[0].disabled = true;
+
+            table.innerHTML = table.innerHTML +
+                "<tr data-car='" + index + "'>" +
+                "<td>" + name + "</td>" +
+                "<td>" + phone + "</td>" +
+                "<td>" + carName + "</td>" +
+                "<td>" + days + "</td>" +
+                "<td>" + total + "</td>" +
+                "<td><button onclick='returnCar(this)'>Return</button></td>" +
+                "</tr>";
+
+            document.getElementById("customer").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("days").value = "";
+        }
+
+        function returnCar(button) {
+            let row = button.parentNode.parentNode;
+            let index = row.getAttribute("data-car");
+
+            cars[index].getElementsByTagName("p")[1].innerHTML = "Available";
+            cars[index].getElementsByTagName("button")[0].disabled = false;
+
+            row.remove();
+        }
+    </script>
 
 </body>
 </html>
