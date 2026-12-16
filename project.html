@@ -5,8 +5,15 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Car Rental Management System</h1>
-    <h2>Our Cars</h2>
+
+    <header class="hero">
+        <h1>Car Rental Management System</h1>
+        <p>Pick your car. Choose your days. Drive away.</p>
+        <br>
+        <a href="#rent" class="hero-btn">Rent a Car</a>
+    </header>
+
+    <h2 id="cars">Our Cars</h2>
 
     <div id="car-list">
 
@@ -14,135 +21,118 @@
             <h2>Toyota Corolla</h2>
             <p>Rs. 7000/day</p>
             <img src="car1.jpg" alt="Toyota Corolla">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status1">Available</p>
         </div>
 
         <div class="car" id="car2">
             <h2>Toyota Yaris</h2>
             <p>Rs. 5000/day</p>
             <img src="car2.jpg" alt="Toyota Yaris">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status2">Available</p>
         </div>
 
         <div class="car" id="car3">
             <h2>Suzuki Alto</h2>
             <p>Rs. 2500/day</p>
             <img src="car3.jpg" alt="Suzuki Alto">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status3">Available</p>
         </div>
 
         <div class="car" id="car4">
             <h2>Toyota Revo</h2>
             <p>Rs. 15000/day</p>
             <img src="car4.jpg" alt="Toyota Revo">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status4">Available</p>
         </div>
 
         <div class="car" id="car5">
             <h2>Honda Civic</h2>
             <p>Rs. 7000/day</p>
             <img src="car5.jpg" alt="Honda Civic">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status5">Available</p>
         </div>
 
         <div class="car" id="car6">
             <h2>Honda City</h2>
             <p>Rs. 8000/day</p>
             <img src="car6.jpg" alt="Honda City">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status6">Available</p>
         </div>
 
         <div class="car" id="car7">
             <h2>Suzuki Cultus</h2>
             <p>Rs. 3500/day</p>
             <img src="car7.jpg" alt="Suzuki Cultus">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status7">Available</p>
         </div>
 
         <div class="car" id="car8">
             <h2>Kia Sportage</h2>
             <p>Rs. 12000/day</p>
             <img src="car8.jpg" alt="Kia Sportage">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status8">Available</p>
         </div>
 
         <div class="car" id="car9">
             <h2>Toyota Fortuner</h2>
             <p>Rs. 20000/day</p>
             <img src="car9.jpg" alt="Toyota Fortuner">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status9">Available</p>
         </div>
 
         <div class="car" id="car10">
             <h2>Suzuki Wagon R</h2>
             <p>Rs. 3000/day</p>
             <img src="car10.jpg" alt="Suzuki Wagon R">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status10">Available</p>
         </div>
 
         <div class="car" id="car11">
             <h2>Toyota Prado</h2>
             <p>Rs. 25000/day</p>
             <img src="car11.jpg" alt="Toyota Prado">
-            <p class="status">Available</p>
-            <
+            <p class="status" id="status11">Available</p>
         </div>
 
         <div class="car" id="car12">
             <h2>Honda BR-V</h2>
             <p>Rs. 9000/day</p>
             <img src="car12.jpg" alt="Honda BR-V">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status12">Available</p>
         </div>
 
         <div class="car" id="car13">
             <h2>Suzuki Swift</h2>
             <p>Rs. 4500/day</p>
             <img src="car13.jpg" alt="Suzuki Swift">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status13">Available</p>
         </div>
 
         <div class="car" id="car14">
             <h2>Hyundai Tucson</h2>
             <p>Rs. 13000/day</p>
             <img src="car14.jpg" alt="Hyundai Tucson">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status14">Available</p>
         </div>
 
         <div class="car" id="car15">
             <h2>Toyota Revo GR</h2>
             <p>Rs. 18000/day</p>
             <img src="car15.jpg" alt="Toyota Revo GR">
-            <p class="status">Available</p>
-            
+            <p class="status" id="status15">Available</p>
         </div>
 
     </div>
 
-    <h2>Rent a Car</h2>
+    <h2 id="rent">Rent a Car</h2>
     <form id="rent-form">
 
         <label for="customer">Your name:</label>
-        <input type="text" id="customer">
+        <input type="text" id="customer" placeholder="Enter your full name">
 
-        <br><br>
         <label for="phone">Phone number:</label>
-        <input type="tel" id="phone">
+        <input type="tel" id="phone" maxlength="11" placeholder="03001234567">
 
-        <br><br>
         <label for="car-choice">Choose a car:</label>
         <select id="car-choice">
             <option value="7000">Toyota Corolla</option>
@@ -162,16 +152,14 @@
             <option value="18000">Toyota Revo GR</option>
         </select>
 
-        <br><br>
         <label for="days">Number of days:</label>
-        <input type="number" id="days" min="1">
+        <input type="number" id="days" min="1" placeholder="How many days?">
 
-        <br><br>
         <button type="button" onclick="rentCar()">Rent Now</button>
 
     </form>
 
-    <h2>Rented Cars</h2>
+    <h2 id="rented">Rented Cars</h2>
     <table id="rental-table">
         <thead>
             <tr>
@@ -179,7 +167,7 @@
                 <th>Phone Number</th>
                 <th>Car Rented</th>
                 <th>Number of Days</th>
-                <th>Total Cost</th>
+                <th>Total Cost (Rs.)</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -187,9 +175,7 @@
         </tbody>
     </table>
 
-    
 <script>
-    let cars = document.getElementsByClassName("car");
     let table = document.getElementById("rental-body");
 
     function rentCar() {
@@ -198,13 +184,23 @@
         let days = document.getElementById("days").value;
         let dropdown = document.getElementById("car-choice");
 
-        let index = dropdown.selectedIndex;
-        let carName = dropdown.options[index].text;
+        let number = dropdown.selectedIndex + 1;
+        let carName = dropdown.options[dropdown.selectedIndex].text;
         let price = dropdown.value;
-        let status = cars[index].getElementsByTagName("p")[1];
+        let status = document.getElementById("status" + number);
 
-        if (name == "" || phone == "" || days < 1) {
-            alert("Please fill all the boxes");
+        if (name == "") {
+            alert("Please enter your name");
+            return;
+        }
+
+        if (phone.length != 11 || isNaN(phone)) {
+            alert("Phone number must be 11 digits");
+            return;
+        }
+
+        if (days < 1) {
+            alert("Please enter the number of days");
             return;
         }
 
@@ -218,14 +214,13 @@
         status.innerHTML = "Rented";
         status.style.color = "red";
 
-        table.innerHTML = table.innerHTML +
-            "<tr data-car='" + index + "'>" +
+        table.innerHTML += "<tr id='row" + number + "'>" +
             "<td>" + name + "</td>" +
             "<td>" + phone + "</td>" +
             "<td>" + carName + "</td>" +
             "<td>" + days + "</td>" +
             "<td>" + total + "</td>" +
-            "<td><button onclick='returnCar(this)'>Return</button></td>" +
+            "<td><button onclick='returnCar(" + number + ")'>Return</button></td>" +
             "</tr>";
 
         document.getElementById("customer").value = "";
@@ -233,15 +228,12 @@
         document.getElementById("days").value = "";
     }
 
-    function returnCar(button) {
-        let row = button.parentNode.parentNode;
-        let index = row.getAttribute("data-car");
-
-        let status = cars[index].getElementsByTagName("p")[1];
+    function returnCar(number) {
+        let status = document.getElementById("status" + number);
         status.innerHTML = "Available";
         status.style.color = "green";
 
-        row.remove();
+        document.getElementById("row" + number).remove();
     }
 </script>
 
